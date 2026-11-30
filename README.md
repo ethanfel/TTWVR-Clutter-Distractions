@@ -4,12 +4,12 @@ Two independent add-ons for Tale of Two Wastelands VR. Install either one or bot
 
 | Add-on | What it does | Download |
 | --- | --- | --- |
-| **Clutter Audio** | Throw a can, bump loose clutter, or tap a held object with a weapon. Nearby enemies can hear the impact where it happens. | [Clutter Audio 1.1.8-r1](https://github.com/ethanfel/TTWVR-Clutter-Distractions/releases/download/v1.1.8-r1/TTWVRClutterAudio-1.1.8-r1.zip) |
-| **Bear Traps** | Carry a repairable trap in a holster, open it with your hands, and place it on the ground. | [Bear Traps 1.1.8-r1](https://github.com/ethanfel/TTWVR-Clutter-Distractions/releases/download/v1.1.8-r1/TTWVRBearTraps-1.1.8-r1.zip) |
+| **Clutter Audio** | Throw a can, bump loose clutter, or tap a held object with a weapon. Nearby enemies can hear the impact where it happens. | [Clutter Audio 1.1.9-r1](https://github.com/ethanfel/TTWVR-Clutter-Distractions/releases/download/v1.1.9-r1/TTWVRClutterAudio-1.1.9-r1.zip) |
+| **Bear Traps** | Carry a repairable trap in a holster, open it with your hands, and place it on the ground. | [Bear Traps 1.1.9-r1](https://github.com/ethanfel/TTWVR-Clutter-Distractions/releases/download/v1.1.9-r1/TTWVRBearTraps-1.1.9-r1.zip) |
 
 ## Install
 
-Release names follow the TTWVR version and add-on revision. Both ZIPs in this release support TTWVR 1.1.8 and 1.1.7.
+Release names follow the TTWVR version and add-on revision. Both ZIPs in this release support TTWVR 1.1.7, 1.1.8, and 1.1.9.
 
 Requires Fallout New Vegas 1.4.0.525, xNVSE 6.3+ and JIP LN NVSE.
 

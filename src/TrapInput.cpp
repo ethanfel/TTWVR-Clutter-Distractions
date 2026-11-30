@@ -47,19 +47,19 @@ template<int Backend> struct Input {
         sample.store(((now & clockMask)<<8)|(unsigned(stick)<<4)|bits,std::memory_order_relaxed);
         return ok;
     }
-    static bool attach(unsigned char* host, const controller::Backend& backend) {
-        auto slot=reinterpret_cast<void**>(host+backend.table)+6;
-        auto method=slot[28-6];
-        if (method==host+backend.pulseEntry || method==host+backend.pulseBody) pulse=reinterpret_cast<Pulse>(method);
-        return controller::attach(slot,next,reinterpret_cast<void*>(poll));
+    static bool attach(controller::Host host, const controller::Backend& backend) {
+        auto table=reinterpret_cast<void**>(host.base+backend.table);
+        auto method=table[host.layout->pulseSlot];
+        if (method==host.base+backend.pulseEntry || method==host.base+backend.pulseBody) pulse=reinterpret_cast<Pulse>(method);
+        return controller::attach(table+6,next,reinterpret_cast<void*>(poll));
     }
 };
 }
 unsigned installInput() {
     auto host=controller::host();
     if (!host) return 0;
-    unsigned backends=Input<0>::attach(host.base,host.layout->xr)?1u:0u;
-    if (Input<1>::attach(host.base,host.layout->vr)) backends|=2;
+    unsigned backends=Input<0>::attach(host,host.layout->xr)?1u:0u;
+    if (Input<1>::attach(host,host.layout->vr)) backends|=2;
     if (backends) { boundHost=host; crouch::bind(host); }
     return backends;
 }

@@ -9,17 +9,19 @@ namespace controller {
 using Poll=bool (__thiscall *)(void*,unsigned char*);
 constexpr unsigned clockMask=0x00ffffffu;
 
+inline bool matchesValidityStore(const unsigned char* base,const Backend& backend) {
+    const unsigned char expected[]={0x88,backend.validStoreModRM,0x2c,0x01,0,0};
+    return std::memcmp(base+backend.validStore,expected,sizeof expected)==0;
+}
+
 inline Host host() {
     auto base=reinterpret_cast<unsigned char*>(GetModuleHandleW(L"TTWVR.dll"));
     if (!base) return {};
     auto dos=reinterpret_cast<IMAGE_DOS_HEADER*>(base);
     auto nt=reinterpret_cast<IMAGE_NT_HEADERS32*>(base+dos->e_lfanew);
-    // Both backends store frame validity at offset 0x12c before returning.
-    const unsigned char storeValid[]={0x88,0x86,0x2c,0x01,0,0};
     for (const auto& build:builds) {
         if (nt->FileHeader.TimeDateStamp==build.timestamp && nt->OptionalHeader.SizeOfImage==build.imageSize &&
-            !std::memcmp(base+build.xr.validStore,storeValid,sizeof storeValid) &&
-            !std::memcmp(base+build.vr.validStore,storeValid,sizeof storeValid)) return {base,&build};
+            matchesValidityStore(base,build.xr) && matchesValidityStore(base,build.vr)) return {base,&build};
     }
     return {};
 }
